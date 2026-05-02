@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gusti Pradita | Professional Portfolio 2026</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* GLOBAL STYLES */
+        :root {
+            --bg-dark: #030a13;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --accent: #7a0c1a;
+            --text-main: #ffffff;
+            --text-muted: #a0aab8;
+            --font-poppins: 'Poppins', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        
+        body { 
+            font-family: var(--font-poppins); 
+            background-color: var(--bg-dark); 
+            color: var(--text-main); 
+            scroll-behavior: smooth; 
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        section {
+            min-height: 100vh;
+            width: 100%;
+            padding: 100px 8% 60px;
+            background: radial-gradient(circle at center, #0a1f3a 0%, #030a13 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2, h3, h4 { font-weight: 700; letter-spacing: -0.5px; }
+        p { color: var(--text-muted); font-weight: 300; }
+
+        /* PREMIUM NAVIGATION */
+        nav {
+            position: fixed; top: 25px; left: 50%; transform: translateX(-50%);
+            background: rgba(6, 17, 33, 0.8); padding: 12px 30px;
+            border-radius: 50px; display: flex; gap: 15px; z-index: 1000;
+            border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(15px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        nav a { 
+            color: var(--text-muted); text-decoration: none; font-size: 0.75rem; 
+            font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+            transition: var(--transition); padding: 8px 18px; border-radius: 25px;
+        }
+        nav a:hover, nav a.active { 
+            color: #ffffff; background: var(--accent); transform: scale(1.05) translateY(-2px); 
+            box-shadow: 0 5px 15px rgba(122, 12, 26, 0.4);
+        }
+
+        /* SECTION 1: HERO ( स्लाइड 1 ) */
+        .hero { align-items: center; text-align: center; }
+        .profile-container { position: relative; width: 280px; height: 280px; margin-bottom: 40px; }
+        .profile-main { 
+            width: 100%; height: 100%; object-fit: cover; border-radius: 50%; 
+            border: 8px solid #061121; position: relative; z-index: 2; 
+            box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+            transition: var(--transition);
+        }
+        .profile-main:hover { transform: scale(1.03) rotate(2deg); border-color: var(--accent); }
+        .red-accent-bg { 
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); 
+            width: 360px; height: 160px; background: var(--accent); border-radius: 100px; 
+            z-index: 1; opacity: 0.7; filter: blur(30px);
+        }
+        .hero h1 { font-size: 3.8rem; font-weight: 800; line-height: 1; margin-top: 15px; text-transform: uppercase; }
+        .hero h1 span { font-weight: 200; color: var(--text-muted); }
+        .hero p { letter-spacing: 5px; color: var(--text-muted); font-size: 0.85rem; margin-top: 25px; text-transform: uppercase; font-weight: 400; }
+
+        /* SECTION 2: ABOUT ( स्लाइड 2 ) */
+        .profil-grid { display: grid; grid-template-columns: 1fr; gap: 50px; align-items: center; }
+        @media (min-width: 900px) { .profil-grid { grid-template-columns: 1fr 1.6fr; gap: 80px; } }
+        
+        .profil-left { text-align: center; }
+        .profil-left h2 { font-size: 3rem; line-height: 1.1; margin-bottom: 20px; text-align: left; }
+        .profil-left p.sub { color: var(--accent); font-weight: 800; letter-spacing: 4px; font-size: 0.85rem; text-align: left; text-transform: uppercase; }
+        .formal-img { 
+            width: 100%; max-width: 420px; border-radius: 20px; 
+            border: 6px solid rgba(255,255,255,0.03); box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            transition: var(--transition);
+        }
+        .formal-img:hover { transform: scale(1.02) translateY(-5px); border-color: rgba(255,255,255,0.1); }
+
+        .about-text { font-size: 1rem; margin-bottom: 30px; font-weight: 300; line-height: 1.8; }
+        
+        /* MODERN SKILLS */
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 35px; }
+        .tag { 
+            padding: 10px 20px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; 
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); 
+            transition: var(--transition); letter-spacing: 1px; cursor: default;
+        }
+        .tag:hover { background: var(--accent); transform: scale(1.1) translateY(-3px); border-color: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+        .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .card { 
+            background: var(--bg-card); padding: 25px; border-radius: 18px; 
+            border-left: 5px solid var(--accent); transition: var(--transition); 
+            position: relative; overflow: hidden;
+        }
+        .card::after { content:''; position: absolute; bottom: 0; right: 0; width: 50px; height: 50px; background: rgba(122, 12, 26, 0.1); border-radius: 50% 0 0 0; }
+        .card:hover { transform: translateY(-8px) scale(1.02); background: rgba(122, 12, 26, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .card h4 { color: var(--accent); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 10px; text-transform: uppercase; }
+        .card p { font-size: 0.9rem; color: #ddd; line-height: 1.6; }
+
+        /* SECTION 3: PROJECTS ( स्लाइड 3 ) */
+        .project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px; gap: 20px; }
+        .project-header h2 { font-size: 3rem; }
+        .no-ai-badge { 
+            background: var(--accent); color: white; padding: 6px 18px; 
+            font-weight: 800; font-size: 0.7rem; border-radius: 5px; letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(122, 12, 26, 0.3);
+        }
+
+        .gallery-grid { 
+            columns: 2; column-gap: 20px; 
+        }
+        @media (min-width: 768px) { .gallery-grid { columns: 3; } }
+        
+        .gallery-item { 
+            break-inside: avoid; margin-bottom: 20px; border-radius: 15px; 
+            overflow: hidden; background: #061121; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: var(--transition); cursor: pointer;
+        }
+        .gallery-item img { 
+            width: 100%; height: auto; display: block; 
+            transition: 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); filter: brightness(0.8); 
+        }
+        .gallery-item:hover { transform: scale(1.03) translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+        .gallery-item:hover img { filter: brightness(1); transform: scale(1.08); }
+
+        /* SECTION 4: CONTACT ( स्लाइड 4 ) */
+        .contact-flex { display: flex; flex-direction: column; gap: 50px; align-items: center; text-align: center; }
+        @media (min-width: 900px) { .contact-flex { flex-direction: row; justify-content: space-between; text-align: left; } }
+        
+        .thank-you-title h1 { font-size: 6rem; font-weight: 800; line-height: 0.8; text-transform: uppercase; }
+        .thank-you-title span { font-size: 4rem; font-weight: 200; color: var(--text-muted); }
+        
+        .contact-photo { 
+            width: 100%; max-width: 320px; border-radius: 25px; 
+            border: 8px solid rgba(255,255,255,0.04); box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transition: var(--transition);
+        }
+        .contact-photo:hover { transform: rotate(-3deg) scale(1.03); }
+
+        .social-links { margin-top: 40px; list-style: none; display: flex; flex-direction: column; gap: 20px; }
+        @media (max-width: 900px) { .social-links { align-items: center; } }
+        .social-links li { font-size: 1.1rem; display: flex; align-items: center; gap: 15px; }
+        .social-links a { 
+            color: var(--text-main); text-decoration: none; font-weight: 600; 
+            transition: var(--transition); position: relative; padding-bottom: 2px;
+        }
+        .social-links i { font-size: 1.6rem; color: var(--accent); transition: var(--transition); }
+        .social-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--accent); transition: 0.3s; }
+        .social-links a:hover { color: var(--accent); }
+        .social-links a:hover::after { width: 100%; }
+        .social-links li:hover i { transform: scale(1.2) rotate(10deg); }
+
+        /* FOOTER */
+        footer { 
+            text-align: center; padding: 50px 8%; font-size: 0.7rem; 
+            color: #333; letter-spacing: 2px; text-transform: uppercase; 
+            border-top: 1px solid rgba(255,255,255,0.03); background: #02070e;
+        }
+    </style>
+</head>
+<body>
+
+    <nav data-aos="fade-down" data-aos-duration="1000">
+        <a href="#home" class="nav-link active">HOME</a>
+        <a href="#about" class="nav-link">PROFILE</a>
+        <a href="#projects" class="nav-link">WORKS</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+    </nav>
+
+    <!-- SECTION 1: HOME ( स्लाइड 1 ) -->
+    <section id="home" class="hero">
+        <div class="profile-container" data-aos="zoom-in-up" data-aos-duration="1500">
+            <div class="red-accent-bg"></div>
+            <!-- Slide 1 Photo (Creator Mode) -->
+            <img src="https://lh3.googleusercontent.com/d/1eavb0T6U93_S7t7PMpZ0ngIP62whGcBY" alt="Gusti Creator" class="profile-main">
+        </div>
+        <h1 data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">GUSTI <span>PRADITA</span></h1>
+        <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">• Content Creator • Editor • Documentation Dept •</p>
+    </section>
+
+    <!-- SECTION 2: PROFILE ( स्लाइड 2 ) -->
+    <section id="about">
+        <div class="profil-grid">
+            <div class="profil-left" data-aos="fade-right" data-aos-duration="1200">
+                <p class="sub">CREATIVE PROFILE</p>
+                <h2>WHO AM I?</h2>
+                <div style="height: 20px;"></div>
+                <!-- Slide 2 Photo (Formal Mode) -->
+                <img src="https://lh3.googleusercontent.com/d/1sbClwG4j2VQiVNqv0Slc7oM2eyxVHj-X" class="formal-img" alt="Gusti Formal">
+            </div>
+            <div class="profil-right" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="300">
+                <h3>BIOGRAPHY</h3>
+                <p class="about-text">
+                    Hello! I am Gusti, a 10th-grade student at <b>SMK PK Cibitung 1 (10 TMI 4)</b>. 
+                    I am deeply passionate about visual storytelling. As an active member of the <b>School Student Council (OSIS) Documentation Department</b>, 
+                    I specialize in capturing school milestones and crafting high-quality cinematic content.
+                </p>
+                
+                <h3>SOFTWARE MASTERY</h3>
+                <div class="skill-tags">
+                    <div class="tag" data-aos="fade-up" data-aos-delay="100">CAPCUT</div>
+                    <div class="tag" data-aos="fade-up" data-aos-delay="200">LIGHTROOM</div>
+                    <div class="tag" data-aos="fade-up" data-aos-delay="300">SNAPSEED</div>
+                    <div class="tag" data-aos="fade-up" data-aos-delay="400">CANVA</div>
+                </div>
+
+                <div class="info-cards">
+                    <div class="card" data-aos="fade-up" data-aos-delay="100">
+                        <h4>Education</h4>
+                        <p>2025 - 2028<br>SMK PK Cibitung 1<br>(10th Grade)</p>
+                    </div>
+                    <div class="card" data-aos="fade-up" data-aos-delay="200">
+                        <h4>Achievements</h4>
+                        <p>• Official Yearbook Photographer<br>• 2nd Winner FLS2N Short Film 2026</p>
+                    </div>
+                    <div class="card" data-aos="fade-up" data-aos-delay="300">
+                        <h4>Communication</h4>
+                        <p>Indonesian: 100% | English: 70%<br>Japanese: 20% | German: 20%</p>
+                    </div>
+                    <div class="card" data-aos="fade-up" data-aos-delay="400">
+                        <h4>Organization</h4>
+                        <p>Student Council (OSIS)<br>Head of Documentation Division</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: PROJECT RECAP ( स्लाइड 3 के चित्र ) -->
+    <section id="projects">
+        <div class="project-header">
+            <h2 data-aos="fade-right" data-aos-duration="1000">PROJECT RECAP</h2>
+            <div class="no-ai-badge" data-aos="fade-left" data-aos-duration="1000">100% NO AI CONTENT</div>
+        </div>
+        <div class="gallery-grid">
+            <!-- Project Photos ( Masonry Layout with Animations ) -->
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100"><img src="https://lh3.googleusercontent.com/d/1PD57z8DhxKzP_sRS0GWCGeUOc-5ea93J"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200"><img src="https://lh3.googleusercontent.com/d/1vh0KBTUXDWYlOXaHkDUWtOu5EvEM3W9H"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300"><img src="https://lh3.googleusercontent.com/d/1uoyUESyGtJzKXxOrVOSo4xMNfu564DF3"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="400"><img src="https://lh3.googleusercontent.com/d/1i6V_q6TIWVf6xj_5O_4LesDd-lMyu_bC"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="500"><img src="https://lh3.googleusercontent.com/d/1RNDtCm5WWUI5AtYYlpx5TnDSak6uBatH"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="600"><img src="https://lh3.googleusercontent.com/d/1ofZs3wZUwgsTfbICw_X1UVf4yrwySHb4"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="700"><img src="https://lh3.googleusercontent.com/d/1AU8zEsjoH0SXNCPnczBwfsenl0BL4_7a"></div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: CONTACT ( स्लाइड 4 ) -->
+    <section id="contact">
+        <div class="contact-flex">
+            <div data-aos="fade-right" data-aos-duration="1200">
+                <div class="thank-you-title">
+                    <h1>THANK<br><span>YOU</span></h1>
+                </div>
+                <ul class="social-links">
+                    <li><i class="fab fa-instagram"></i> <a href="https://instagram.com/p4pictures_" target="_blank">Instagram: @p4pictures_</a></li>
+                    <li><i class="fab fa-youtube"></i> <a href="https://youtube.com/@gus_visual" target="_blank">YouTube: @gus_visual</a></li>
+                    <li><i class="fas fa-map-marker-alt"></i> Bekasi, Indonesia</li>
+                </ul>
+            </div>
+            <!-- Slide 4 Photo (Premium Closure) -->
+            <img src="https://lh3.googleusercontent.com/d/1ANTMKmTX-oMmw1XZRgN3ZxBhYOBdGPci" class="contact-photo" alt="Gusti Contact" data-aos="zoom-in-left" data-aos-duration="1200" data-aos-delay="300">
+        </div>
+    </section>
+
+    <footer>
+        DESIGNED BY GUSTI PRADITA ARYO SAPUTRA • SMK PK CIBITUNG 1 • ALL RIGHTS RESERVED
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({ 
+            duration: 1000, // Kecepatan animasi (1 detik)
+            once: false,    // Animasi akan ulang setiap kali di-scroll ke atas/bawah
+            mirror: true    // Elemen akan animasi keluar saat di-scroll melewati
+        });
+
+        // Navigation Active Link highlight
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
